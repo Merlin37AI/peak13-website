@@ -55,22 +55,22 @@ const service = (name, slug, serviceType, description, offer) => ({
   url: `${SITE}/${slug}.html`, provider: ORG, areaServed: "GB",
   offers: { "@type": "Offer", url: `${SITE}/${slug}.html`, priceCurrency: "GBP", ...offer },
 });
-const D_AUDIT = "A 5-day operational audit for UK lettings and property management firms. We trace where time and money go and rank it. £997 one-off.";
-const D_AUTO = "Workflow automations and AI agents for UK lettings and property management firms, built round your own process. From £3,000, quoted first.";
-const D_RET = "15 hours a month inside your lettings or property management business. £1,500 a month, 3-month minimum, first month includes the audit.";
-const D_HUB = "Three operational efficiency services for UK lettings and property management firms: a £997 audit, automations from £3,000, a £1,500 retainer.";
+const D_AUDIT = "A 5-day audit for UK lettings and property management firms. We trace where time and money go, rank it, and show what AI can fix. £997 one-off.";
+const D_AUTO = "AI agents and workflow automations for UK lettings and property management firms, built round your own process. From £3,000, quoted first.";
+const D_RET = "15 hours a month of hands-on AI and operations work inside your lettings business. £1,500 a month, 3-month minimum, first month includes the audit.";
+const D_HUB = "Three services for UK lettings and property management firms: a £997 efficiency audit, AI automations from £3,000 and a £1,500 monthly retainer.";
 const innerPages = [
   { name: "privacy", title: "Privacy notice | Peak13", desc: "How Peak13 Potential Ltd handles personal data collected through this website and when you contact us." },
   { name: "terms", title: "Website terms | Peak13", desc: "The terms for using the Peak13 Potential Ltd website." },
-  { name: "services", title: "Efficiency Services for UK Lettings Agents | Peak13", desc: D_HUB,
+  { name: "services", title: "AI Consultancy Services for UK Lettings Agents | Peak13", desc: D_HUB,
     ld: [{ "@context": "https://schema.org", "@type": "FAQPage",
       mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] },
   { name: "stoic-audit", title: "STOIC Operational Audit for UK Lettings Agents | Peak13", desc: D_AUDIT,
     ld: [service("STOIC Operational Audit", "stoic-audit", "Operational efficiency audit", D_AUDIT, { price: "997" }), crumbs("STOIC Operational Audit", "stoic-audit")] },
-  { name: "agents-and-automations", title: "Workflow Automation for UK Lettings Agents | Peak13", desc: D_AUTO,
+  { name: "agents-and-automations", title: "AI Agents and Automation for UK Lettings Agents | Peak13", desc: D_AUTO,
     ld: [service("Agents & Automations", "agents-and-automations", "Workflow automation and AI agents", D_AUTO,
         { priceSpecification: { "@type": "PriceSpecification", minPrice: 3000, priceCurrency: "GBP" } }), crumbs("Agents & Automations", "agents-and-automations")] },
-  { name: "embedded-retainer", title: "Embedded Retainer for UK Lettings Agents | Peak13", desc: D_RET,
+  { name: "embedded-retainer", title: "Embedded AI & Ops Retainer for UK Lettings Agents | Peak13", desc: D_RET,
     ld: [service("Embedded Operations Retainer", "embedded-retainer", "Embedded operations retainer", D_RET,
         { priceSpecification: { "@type": "UnitPriceSpecification", price: 1500, priceCurrency: "GBP", unitCode: "MON", unitText: "month" } }), crumbs("Embedded Operations Retainer", "embedded-retainer")] },
 ];
