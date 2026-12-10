@@ -64,7 +64,14 @@ const D_AUDIT = "A 5-day audit for UK lettings and property management firms. We
 const D_AUTO = "AI agents and workflow automations for UK lettings and property management firms, built round your own process. From £3,000, quoted first.";
 const D_RET = "15 hours a month of hands-on AI and operations work inside your lettings business. £1,500 a month, 3-month minimum, first month includes the audit.";
 const D_HUB = "Three services for UK lettings and property management firms: a £997 efficiency audit, AI automations from £3,000 and a £1,500 monthly retainer.";
-const D_CALC = "Work out what lettings admin costs your agency each year. Add the hours your team spends on each job and your hourly cost. Free, in your browser.";
+// Guide pages: Article + two-level breadcrumb. dateModified tracks the "Last checked" line on the page.
+const guide = (name, title, headline, crumb, desc, date = "2026-12-10") => ({ name, title, desc, ld: [
+  { "@context": "https://schema.org", "@type": "Article", headline, description: desc, url: `${SITE}/${name}.html`,
+    datePublished: date, dateModified: date, inLanguage: "en-GB", author: { "@type": "Person", name: "Gary Quigley" }, publisher: ORG },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+    { "@type": "ListItem", position: 2, name: crumb, item: `${SITE}/${name}.html` }] }] });
+const D_CALC ="Work out what lettings admin costs your agency each year. Add the hours your team spends on each job and your hourly cost. Free, in your browser.";
 const innerPages = [
   { name: "privacy", title: "Privacy notice | Peak13", desc: "How Peak13 Potential Ltd handles personal data collected through this website and when you contact us." },
   { name: "terms", title: "Website terms | Peak13", desc: "The terms for using the Peak13 Potential Ltd website." },
@@ -86,6 +93,12 @@ const innerPages = [
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
         { "@type": "ListItem", position: 2, name: "Admin cost calculator", item: `${SITE}/letting-agency-admin-cost-calculator.html` }] }] },
+  guide("renters-rights-act-fines", "Renters' Rights Act Fines: £7,000 and £40,000 | Peak13", "Renters' Rights Act Fines: What Landlords and Letting Agents Can Be Fined For", "Renters' Rights Act fines",
+    "Renters' Rights Act fines explained: what landlords and letting agents can be fined up to £7,000 or £40,000 for, and the amounts councils start from."),
+  guide("renters-rights-act-inspections", "Renters' Rights Act Inspections: Council Powers | Peak13", "Renters' Rights Act Inspections: What Councils Can Now Ask For", "Renters' Rights Act inspections",
+    "What council inspections under the Renters' Rights Act involve for landlords and letting agents: the 24-hour notice rule and records to have ready."),
+  guide("renters-rights-act-landlord-costs", "Renters' Rights Act Costs for Landlords and Agents | Peak13", "Renters' Rights Act Costs for Landlords and Letting Agents", "Renters' Rights Act costs",
+    "What the Renters' Rights Act costs landlords and letting agents: the database fee, ombudsman, fines, the rent in advance limit and extra admin time."),
 ];
 const faqHtml = `<div class="faq">\n${faq.map((f) => `<h3>${esc(f.q)}</h3>\n<p>${esc(f.a)}</p>`).join("\n")}\n</div>`;
 const innerLayout = resolveIncludes(read(src("layouts/legal.html")));

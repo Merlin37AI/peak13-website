@@ -8,5 +8,8 @@ Peak13 finds the waste in how UK property management and lettings firms run, the
 - [Agents & Automations](https://www.peak13.co.uk/agents-and-automations.html): Workflow automations and AI agents, from £3,000, quoted before work starts.
 - [Embedded Retainer](https://www.peak13.co.uk/embedded-retainer.html): 15 hours a month for £1,500 a month, 3-month minimum.
 - [Letting agency admin cost calculator](https://www.peak13.co.uk/letting-agency-admin-cost-calculator.html): Free calculator. Hours a week on each admin job x hourly cost x 52 = cost a year. Runs in the browser.
+- [Renters' Rights Act fines](https://www.peak13.co.uk/renters-rights-act-fines.html): What landlords and letting agents can be fined up to £7,000 or £40,000 for.
+- [Renters' Rights Act inspections](https://www.peak13.co.uk/renters-rights-act-inspections.html): Council investigatory powers, notice rules and records to have ready.
+- [Renters' Rights Act costs](https://www.peak13.co.uk/renters-rights-act-landlord-costs.html): Database fee, ombudsman, fines and admin time for landlords and agents.
 - [Privacy notice](https://www.peak13.co.uk/privacy.html)
 - [Website terms](https://www.peak13.co.uk/terms.html)
