@@ -1,32 +1,24 @@
-// Cookie consent and Google Analytics. Nothing loads, and no banner shows, until GA_ID is set.
+// Cookie consent, Google Tag Manager and Google Analytics. Nothing loads, and no banner shows, until GTM_ID is set.
 // Choice is kept in localStorage ("p13-consent" = "yes" | "no"), so the banner itself sets no cookie.
 (function () {
   "use strict";
-  var GA_ID = "G-QX2LK1FZEG"; // Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX"
-  var GTM_ID = "GTM-56XJF9RK"; // Google Tag Manager container, loaded with GA only after consent
-  if (!GA_ID) return;
+  var GTM_ID = "GTM-56XJF9RK"; // Google Tag Manager container; it fires Google Analytics. Loaded only after consent.
+  if (!GTM_ID) return;
 
   var KEY = "p13-consent";
   var get = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   var set = function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} };
 
   function loadGA() {
-    if (window.gtag) return;
+    // Google Analytics (G-QX2LK1FZEG) is fired by the Tag Manager container, not loaded directly, so visits count once.
+    if (window.p13TagsLoaded) return;
+    window.p13TagsLoaded = true;
     window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", GA_ID, { anonymize_ip: true });
-    var s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
-    document.head.appendChild(s);
-    if (GTM_ID) {
-      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-      var t = document.createElement("script");
-      t.async = true;
-      t.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(GTM_ID);
-      document.head.appendChild(t);
-    }
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    var t = document.createElement("script");
+    t.async = true;
+    t.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(GTM_ID);
+    document.head.appendChild(t);
   }
 
   function clearGA() {
