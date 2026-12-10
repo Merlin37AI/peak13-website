@@ -5,3 +5,11 @@ footer .plus{margin-bottom:22px}
 .foot .legal{color:var(--muted);font-size:14px;max-width:70ch}
 .foot a{color:var(--ink)}
 
+
+/* cookie banner (public/consent.js) */
+#cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;max-width:560px;margin-left:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:0 8px 30px rgba(17,21,19,.18);font:15px/1.45 var(--sans);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#cookie-banner p{margin:0;flex:1 1 280px}
+#cookie-banner a{color:var(--ink)}
+#cookie-banner .cb-btns{display:flex;gap:8px}
+#cookie-banner button{font:inherit;font-weight:600;border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+#cookie-banner button:focus-visible{outline:2px solid var(--sig-ink);outline-offset:2px}
