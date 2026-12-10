@@ -1,0 +1,40 @@
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> / Admin cost calculator</nav>
+<h1>Letting Agency Admin Cost Calculator</h1>
+<p class="lead">Put a yearly number on the admin your team does by hand. Add the hours each job takes and what an hour of staff time costs you, and you&rsquo;ll see what it adds up to over a year.</p>
+<p>It&rsquo;s the same sum we use in the Cost step of the <a href="/stoic-audit.html">STOIC operational audit</a>: hours a week &times; hourly cost &times; 52 weeks. Nothing you type leaves your browser.</p>
+
+<form class="costcalc" id="costcalc" onsubmit="return false">
+  <label class="cc-rate"><span class="mono">Hourly cost of the person doing the work (&pound;)</span>
+    <input id="ccRate" type="number" inputmode="decimal" min="0" step="0.5" placeholder="&pound; per hour" aria-describedby="ccRateHint"></label>
+  <p class="cc-hint" id="ccRateHint">What you pay them per hour, plus employer National Insurance and pension.</p>
+  <table>
+    <caption class="mono">Hours a week your team spends on each job</caption>
+    <thead><tr><th scope="col">Job</th><th scope="col">Hours a week</th><th scope="col">Cost a year</th></tr></thead>
+    <tbody>
+      <tr data-row><th scope="row"><label for="cc1">Maintenance requests</label><small>Logging repairs, chasing contractors, updating tenants and landlords</small></th><td><input id="cc1" type="number" inputmode="decimal" min="0" step="0.5"></td><td><output for="cc1 ccRate"></output></td></tr>
+      <tr data-row><th scope="row"><label for="cc2">Compliance reminders</label><small>Gas safety, EICR, deposit deadlines, notices</small></th><td><input id="cc2" type="number" inputmode="decimal" min="0" step="0.5"></td><td><output for="cc2 ccRate"></output></td></tr>
+      <tr data-row><th scope="row"><label for="cc3">Referencing and Right to Rent</label><small>Chasing references, documents and checks</small></th><td><input id="cc3" type="number" inputmode="decimal" min="0" step="0.5"></td><td><output for="cc3 ccRate"></output></td></tr>
+      <tr data-row><th scope="row"><label for="cc4">Enquiries and viewings</label><small>Replying to portal enquiries, booking and confirming viewings</small></th><td><input id="cc4" type="number" inputmode="decimal" min="0" step="0.5"></td><td><output for="cc4 ccRate"></output></td></tr>
+      <tr data-row><th scope="row"><label for="cc5">Rent and arrears chasing</label><small>Reminders, payment checks, landlord statements</small></th><td><input id="cc5" type="number" inputmode="decimal" min="0" step="0.5"></td><td><output for="cc5 ccRate"></output></td></tr>
+      <tr data-row><th scope="row"><label for="cc6">Renewals and paperwork</label><small>Tenancy renewals, rent reviews, re-keying between systems</small></th><td><input id="cc6" type="number" inputmode="decimal" min="0" step="0.5"></td><td><output for="cc6 ccRate"></output></td></tr>
+      <tr data-row><th scope="row"><label for="cc7">Anything else repeated weekly</label><small>Your own job that isn&rsquo;t listed</small></th><td><input id="cc7" type="number" inputmode="decimal" min="0" step="0.5"></td><td><output for="cc7 ccRate"></output></td></tr>
+    </tbody>
+  </table>
+  <div class="cc-total"><span class="mono">Total a year</span><output id="ccTotal" class="empty" aria-live="polite">Add your hourly cost and at least one job</output><span class="mono cc-hours" id="ccHours"></span></div>
+</form>
+
+<h2>How to get honest numbers</h2>
+<ul>
+  <li>Time it for one normal week. Guesses tend to come in low, so a week of rough notes beats a figure from memory.</li>
+  <li>Count the chasing as well as the job. Three follow-up emails to get one reference back all count.</li>
+  <li>If the director ends up chasing contractors at night, use the director&rsquo;s hourly cost, not the administrator&rsquo;s.</li>
+  <li>Leave out one-off projects and count only what comes round every week.</li>
+</ul>
+
+<h2>What to do with the number</h2>
+<p>The biggest number is usually the place to start, but not always. A job that costs a lot but needs judgement, like an arrears conversation or a deposit dispute, is a poor fit for automation. A job that&rsquo;s mostly chasing, like certificate reminders or contractor updates, often is a good fit, and your lettings software may already do part of it.</p>
+<p>If you&rsquo;d like someone to check the numbers with you and rank what to fix first, that&rsquo;s what the <a href="/stoic-audit.html">STOIC operational audit for letting agents</a> does. If you already know which job you want gone, see <a href="/agents-and-automations.html">AI agents and automation for lettings agents</a>.</p>
+<p class="note">A rough guide, not a quote or a forecast. Your figures depend on your own numbers and your own business. See the <a href="/terms.html">website terms</a>.</p>
+
+<!--include:components/pagecta.html-->
+<script src="/cost-calc.js" defer></script>

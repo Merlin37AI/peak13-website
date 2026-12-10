@@ -7,5 +7,6 @@ Peak13 finds the waste in how UK property management and lettings firms run, the
 - [STOIC Operational Audit](https://www.peak13.co.uk/stoic-audit.html): A 5-day operational audit for £997, one-off.
 - [Agents & Automations](https://www.peak13.co.uk/agents-and-automations.html): Workflow automations and AI agents, from £3,000, quoted before work starts.
 - [Embedded Retainer](https://www.peak13.co.uk/embedded-retainer.html): 15 hours a month for £1,500 a month, 3-month minimum.
+- [Letting agency admin cost calculator](https://www.peak13.co.uk/letting-agency-admin-cost-calculator.html): Free calculator. Hours a week on each admin job x hourly cost x 52 = cost a year. Runs in the browser.
 - [Privacy notice](https://www.peak13.co.uk/privacy.html)
 - [Website terms](https://www.peak13.co.uk/terms.html)

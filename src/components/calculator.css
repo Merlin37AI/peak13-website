@@ -16,3 +16,27 @@
 /* faint b&w photo behind the heading; AI-generated scene, decorative only, never captioned as a client or team */
 #calc{position:relative;isolation:isolate}
 #calc::before{content:"";position:absolute;inset:0;z-index:-1;background:url(/images/bg-calc-week.webp) right center/cover no-repeat;filter:grayscale(1);opacity:.1;pointer-events:none}
+/* admin cost calculator page (letting-agency-admin-cost-calculator.html) */
+.costcalc{margin-top:36px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:24px}
+.costcalc label .mono{display:block;color:var(--muted);margin-bottom:10px}
+.costcalc caption{caption-side:top;text-align:left;color:var(--muted);padding-bottom:10px}
+.costcalc input{width:100%;height:52px;border:1px solid rgba(17,21,19,.45);border-radius:14px;background:var(--page);font:300 24px/1 var(--sans);color:var(--ink);padding:0 14px}
+.costcalc .cc-rate input{max-width:240px}
+.costcalc .cc-hint{margin-top:8px;font-size:15px;color:var(--muted)}
+.costcalc table{width:100%;margin-top:24px;border-collapse:collapse}
+.costcalc th,.costcalc td{padding:12px 8px 12px 0;border-top:1px solid var(--line);text-align:left;vertical-align:middle}
+.costcalc thead th{font:400 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.03em;color:var(--muted);border-top:0}
+.costcalc tbody th{font-weight:500}
+.costcalc tbody th small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:4px}
+.costcalc td:nth-child(2){width:120px}
+.costcalc td:nth-child(3){width:120px;font-variant-numeric:tabular-nums}
+.costcalc .cc-total{margin-top:20px;border-radius:14px;background:var(--scene);color:#eef3ef;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.costcalc .cc-total .mono{display:block;margin:0;color:rgba(238,243,239,.6)}
+.costcalc .cc-total output{font:300 30px/1.1 var(--sans);letter-spacing:-.03em;color:var(--sig)}
+.costcalc .cc-total output.empty{font:400 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.03em;color:rgba(238,243,239,.6)}
+@media (max-width:560px){
+  .costcalc{padding:16px}
+  .costcalc td:nth-child(2),.costcalc td:nth-child(3){width:84px}
+  .costcalc input{font-size:20px}
+}
+.costcalc .cc-hours{flex-basis:100%;margin:0;color:rgba(238,243,239,.6);font-size:12px}

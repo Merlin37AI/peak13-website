@@ -64,6 +64,7 @@ const D_AUDIT = "A 5-day audit for UK lettings and property management firms. We
 const D_AUTO = "AI agents and workflow automations for UK lettings and property management firms, built round your own process. From £3,000, quoted first.";
 const D_RET = "15 hours a month of hands-on AI and operations work inside your lettings business. £1,500 a month, 3-month minimum, first month includes the audit.";
 const D_HUB = "Three services for UK lettings and property management firms: a £997 efficiency audit, AI automations from £3,000 and a £1,500 monthly retainer.";
+const D_CALC = "Work out what lettings admin costs your agency each year. Add the hours your team spends on each job and your hourly cost. Free, in your browser.";
 const innerPages = [
   { name: "privacy", title: "Privacy notice | Peak13", desc: "How Peak13 Potential Ltd handles personal data collected through this website and when you contact us." },
   { name: "terms", title: "Website terms | Peak13", desc: "The terms for using the Peak13 Potential Ltd website." },
@@ -78,6 +79,13 @@ const innerPages = [
   { name: "embedded-retainer", title: "Embedded AI & Ops Retainer for UK Lettings Agents | Peak13", desc: D_RET,
     ld: [service("Embedded Operations Retainer", "embedded-retainer", "Embedded operations retainer", D_RET,
         { priceSpecification: { "@type": "UnitPriceSpecification", price: 1500, priceCurrency: "GBP", unitCode: "MON", unitText: "month" } }), crumbs("Embedded Operations Retainer", "embedded-retainer")] },
+  { name: "letting-agency-admin-cost-calculator", title: "Letting Agency Admin Cost Calculator | Peak13", desc: D_CALC,
+    ld: [{ "@context": "https://schema.org", "@type": "WebApplication", name: "Letting Agency Admin Cost Calculator",
+        url: `${SITE}/letting-agency-admin-cost-calculator.html`, description: D_CALC, applicationCategory: "BusinessApplication",
+        operatingSystem: "Any", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" }, provider: ORG },
+      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "Admin cost calculator", item: `${SITE}/letting-agency-admin-cost-calculator.html` }] }] },
 ];
 const faqHtml = `<div class="faq">\n${faq.map((f) => `<h3>${esc(f.q)}</h3>\n<p>${esc(f.a)}</p>`).join("\n")}\n</div>`;
 const innerLayout = resolveIncludes(read(src("layouts/legal.html")));
