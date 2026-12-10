@@ -2,7 +2,7 @@
 // Choice is kept in localStorage ("p13-consent" = "yes" | "no"), so the banner itself sets no cookie.
 (function () {
   "use strict";
-  var GA_ID = ""; // Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX"
+  var GA_ID = "G-QX2LK1FZEG"; // Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX"
   if (!GA_ID) return;
 
   var KEY = "p13-consent";
