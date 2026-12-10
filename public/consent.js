@@ -3,6 +3,7 @@
 (function () {
   "use strict";
   var GA_ID = "G-QX2LK1FZEG"; // Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX"
+  var GTM_ID = "GTM-56XJF9RK"; // Google Tag Manager container, loaded with GA only after consent
   if (!GA_ID) return;
 
   var KEY = "p13-consent";
@@ -19,6 +20,13 @@
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
     document.head.appendChild(s);
+    if (GTM_ID) {
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      var t = document.createElement("script");
+      t.async = true;
+      t.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(GTM_ID);
+      document.head.appendChild(t);
+    }
   }
 
   function clearGA() {
