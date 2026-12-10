@@ -32,6 +32,11 @@ fs.writeFileSync(path.join(dist, "assets", "site.js"), '(function () {\n  "use s
 const layout = resolveIncludes(read(src("layouts/base.html")));
 const page = resolveIncludes(read(src("pages/index.html")));
 if (!layout.includes("<!--PAGE-->")) throw new Error("layouts/base.html has no <!--PAGE--> slot");
+// Same length limits as the inner pages below, for the homepage head.
+const homeTitle = (layout.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
+const homeDesc = (layout.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
+if (!homeTitle || homeTitle.length >= 60) throw new Error(`Homepage title missing or too long (${homeTitle.length}): ${homeTitle}`);
+if (!homeDesc || homeDesc.length > 150) throw new Error(`Homepage description missing or too long (${homeDesc.length})`);
 fs.writeFileSync(path.join(dist, "index.html"), layout.replace("<!--PAGE-->", page));
 
 // Inner pages (legal and services): plain reading layout, no scene scripts. Output is dist/<name>.html.
