@@ -72,9 +72,10 @@ const guide = (name, title, headline, crumb, desc, date = "2026-12-10") => ({ na
     { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
     { "@type": "ListItem", position: 2, name: crumb, item: `${SITE}/${name}.html` }] }] });
 const D_CALC ="Work out what lettings admin costs your agency each year. Add the hours your team spends on each job and your hourly cost. Free, in your browser.";
+const D_ART1 = "Which lettings jobs AI can take on and where tenant decisions still need a person. A plain guide for UK letting and property management firms.";
 const innerPages = [
-  { name: "privacy", title: "Privacy notice | Peak13", desc: "How Peak13 Potential Ltd handles personal data collected through this website and when you contact us." },
-  { name: "terms", title: "Website terms | Peak13", desc: "The terms for using the Peak13 Potential Ltd website." },
+  { name: "privacy", title: "Privacy Notice and Your Data Rights | Peak13 Potential Ltd", desc: "How Peak13 Potential Ltd handles personal data collected through this website and when you contact us." },
+  { name: "terms", title: "Website Terms of Use | Peak13 Potential Ltd", desc: "The terms for using the Peak13 Potential Ltd website: who runs it, how you may use its content, our liability and the law that applies." },
   { name: "services", title: "AI Consultancy Services for UK Lettings Agents | Peak13", desc: D_HUB,
     ld: [{ "@context": "https://schema.org", "@type": "FAQPage",
       mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] },
@@ -99,6 +100,8 @@ const innerPages = [
     "What council inspections under the Renters' Rights Act involve for landlords and letting agents: the 24-hour notice rule and records to have ready."),
   guide("renters-rights-act-landlord-costs", "Renters' Rights Act Costs for Landlords and Agents | Peak13", "Renters' Rights Act Costs for Landlords and Letting Agents", "Renters' Rights Act costs",
     "What the Renters' Rights Act costs landlords and letting agents: the database fee, ombudsman, fines, the rent in advance limit and extra admin time."),
+  guide("how-letting-agents-can-use-ai", "How Can UK Letting Agents Use AI Safely? | Peak13", "How Can UK Letting Agents Use AI Safely?", "How UK letting agents can use AI",
+    D_ART1, "2026-12-13"),
 ];
 const faqHtml = `<div class="faq">\n${faq.map((f) => `<h3>${esc(f.q)}</h3>\n<p>${esc(f.a)}</p>`).join("\n")}\n</div>`;
 const innerLayout = resolveIncludes(read(src("layouts/legal.html")));
